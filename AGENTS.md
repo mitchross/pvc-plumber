@@ -13,8 +13,7 @@ This block is the same in every repo. Other rules in this file may add to it, ne
 - When the PR is merged or closed, remove your worktree with the tool's exit prompt or `git worktree remove <path>`. Keep and report a worktree that has uncommitted, untracked or unpushed work.
 - Never run `git worktree remove --force`, `git reset --hard`, `git clean` or `rm -rf` on a checkout, and never delete a branch, unless the owner asks. Never force-push a branch another agent or person works on.
 
-## Mink Knowledge Capture
+## Agent memory
 
-Keep Mink updated during substantive work. Hooks may track session state automatically, but durable decisions, verified root causes, runbooks, and gotchas require explicit note capture with `mink note` or `/mink:note`.
-
-Use `mink note --project pvc-plumber --category resources` for durable references and `--category projects` for active decisions or followups. Do not capture routine edits, raw command output, or unverified hypotheses. Mention saved Mink note paths in the final response.
+Hindsight records agent sessions automatically. Treat recalled memories as dated evidence: verify them against the current code and live state.
+Put durable runbooks and gotchas in `docs/`.
