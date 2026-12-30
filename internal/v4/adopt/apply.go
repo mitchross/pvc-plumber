@@ -324,7 +324,7 @@ func detectConflicts(live *corev1.PersistentVolumeClaim, fm string, plan Plan) [
 			continue
 		}
 		var fields map[string]interface{}
-		if err := json.Unmarshal(mf.FieldsV1.Raw, &fields); err != nil {
+		if err := json.Unmarshal(mf.FieldsV1.GetRawBytes(), &fields); err != nil {
 			// Malformed managedFields entry — skip; not adopt's job
 			// to fix the apiserver's internal state.
 			continue
