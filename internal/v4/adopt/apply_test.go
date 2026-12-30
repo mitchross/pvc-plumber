@@ -164,7 +164,7 @@ func fieldsV1ForLabels(keys ...string) *metav1.FieldsV1 {
 		},
 	}
 	raw, _ := json.Marshal(body)
-	return &metav1.FieldsV1{Raw: raw}
+	return metav1.NewFieldsV1(string(raw))
 }
 
 // fieldsV1ForAnnotations builds a managedFields FieldsV1 raw body
@@ -180,7 +180,7 @@ func fieldsV1ForAnnotations(keys ...string) *metav1.FieldsV1 {
 		},
 	}
 	raw, _ := json.Marshal(body)
-	return &metav1.FieldsV1{Raw: raw}
+	return metav1.NewFieldsV1(string(raw))
 }
 
 // withManagedFields adds a managedFields entry to a PVC.
